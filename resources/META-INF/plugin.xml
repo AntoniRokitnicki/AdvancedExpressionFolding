@@ -18,6 +18,8 @@
                 serviceImplementation="com.intellij.advancedExpressionFolding.settings.AdvancedExpressionFoldingSettings"/>
         <!-- Listens for editor lifecycle to fold code one second after the editor opens and clear on release -->
         <editorFactoryListener implementation="com.intellij.advancedExpressionFolding.FoldingEditorCreatedListener"/>
+        <!-- Folds diff editors, which IntelliJ never asks the folding builders about -->
+        <editorFactoryListener implementation="com.intellij.advancedExpressionFolding.DiffEditorFoldingListener"/>
         <!-- Adds an Alt+Enter intention on method names to fold calls dynamically -->
         <intentionAction>
             <language>JAVA</language>
@@ -80,6 +82,12 @@
             <add-to-group group-id="CodeMenu" anchor="last"/>
             <keyboard-shortcut first-keystroke="alt shift D" keymap="$default"/>
             <keyboard-shortcut first-keystroke="alt Y" keymap="Mac OS X 10.5+" replace-all="true"/>
+        </action>
+
+        <action id="com.intellij.advancedExpressionFolding.action.DiffFoldingToggleAction"
+                class="com.intellij.advancedExpressionFolding.action.DiffFoldingToggleAction"
+                icon="/icons/diffFolded.svg">
+            <add-to-group group-id="Diff.ViewerToolbar"/>
         </action>
 
         <!-- Hidden action invoked from settings to refresh folded text colors -->
