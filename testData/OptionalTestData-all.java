@@ -2,6 +2,7 @@ package data;
 
 import <fold text='...' expand='false'>java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Stream;</fold>
 
@@ -22,7 +23,8 @@ public class OptionalTestData {
         o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElseGet(</fold>() -> data.<fold text='data' expand='false'>getData()</fold>.<fold text='data' expand='false'>getData()</fold><fold text='' expand='false'>)</fold>;
 
         o = <fold text='' expand='false'>Optional.of(</fold>data<fold text='!!' expand='false'>)</fold><fold text='.' expand='false'>.map(</fold><fold text='data' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElse(</fold>null<fold text='' expand='false'>)</fold>;
-        o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold>.map(OptionalTestData::getOutsideData)<fold text='!!' expand='false'>.get()</fold>;
+        o = Optional.ofNullable(dataNull).map(OptionalTestData::getOutsideData)<fold text='!!' expand='false'>.get()</fold>;
+        o = Optional.ofNullable(dataNull.<fold text='string' expand='false'>getString()</fold>).map(UUID::fromString);
 
         o = opt.map(Data::new).filter(Data.class::isInstance).map(Data.class::cast);
 
